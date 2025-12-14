@@ -1,40 +1,71 @@
-# Byte-compiled / optimized / DLL files
+# Sensitive Information
+.env
+*.key
+*.pem
+*.p12
+*.pfx
+secrets/
+credentials/
+
+# User Data & Privacy
+uploads/
+outputs/
+tmp/
+logs/
+*.log
+
+# Python
 __pycache__/
-*__pycache__
-**/__pycache__/
 *.py[cod]
-**/*.py[cod]
 *$py.class
-
-# Model weights
-checkpoints
-**/*.pth
-**/*.onnx
-**/*.pt
-**/*.pth.tar
-
-.idea
-.vscode
-.DS_Store
-*.DS_Store
-
-*.swp
-tmp*
-
-*build
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
 *.egg-info/
-*.mp4
+.installed.cfg
+*.egg
+MANIFEST
+venv/
+ENV/
+env/
 
-log/*
-*.mp4
-*.png
-*.jpg
-*.wav
-*.pth
-*.pyc
-*.jpeg
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
 
-prepare_data
+# Jupyter Notebook
+.ipynb_checkpoints
 
-!example/audio.wav
-!example/image.png
+# Model checkpoints (too large for git)
+checkpoints/
+
+# Docker
+.dockerignore
+
+# Deployment
+deploy.log
+*.pid
+
+# OS
+Thumbs.db
+.DS_Store
+
+# Testing
+.pytest_cache/
+.coverage
+htmlcov/

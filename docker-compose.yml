@@ -1,0 +1,60 @@
+version: '3.8'
+
+services:
+  ditto-talkinghead:
+    image: neosun/ditto-talkinghead:allinone
+    container_name: ditto-talkinghead
+    restart: unless-stopped
+
+    # GPU support
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              device_ids: ['${NVIDIA_VISIBLE_DEVICES:-0}']
+              capabilities: [gpu]
+
+    # Environment variables
+    environment:
+      - NVIDIA_VISIBLE_DEVICES=${NVIDIA_VISIBLE_DEVICES:-0}
+      - CUDA_VISIBLE_DEVICES=${NVIDIA_VISIBLE_DEVICES:-0}
+      - PORT=8000
+      - GPU_IDLE_TIMEOUT=0
+      - PRELOAD_MODEL=true
+      - HOST=0.0.0.0
+      - DATA_ROOT=./checkpoints/ditto_pytorch
+      - CFG_PKL=./checkpoints/ditto_cfg/v0.4_hubert_cfg_pytorch.pkl
+      - MAX_WORKERS=${MAX_WORKERS:-4}
+      - ENABLE_UI=${ENABLE_UI:-true}
+      - ENABLE_API=${ENABLE_API:-true}
+      - ENABLE_MCP=${ENABLE_MCP:-true}
+
+    # Port mapping
+    ports:
+      - "${PORT:-8005}:8000"
+
+    # Volume mounts - user data on host
+    volumes:
+      - /tmp/ditto/uploads:/app/uploads
+      - /tmp/ditto/outputs:/app/outputs
+      - /tmp/ditto/tmp:/app/tmp
+      - /tmp/ditto/logs:/app/logs
+
+    # Shared memory for better performance
+    shm_size: '8gb'
+
+    # Health check
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8000/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 60s
+
+    # Logging
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "10m"
+        max-file: "3"

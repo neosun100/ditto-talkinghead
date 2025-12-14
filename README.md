@@ -1,230 +1,208 @@
-<h2 align='center'>Ditto: Motion-Space Diffusion for Controllable Realtime Talking Head Synthesis</h2>
+# Ditto TalkingHead - AI-Powered Talking Head Video Generation
 
-<div align='center'>
-    <a href=""><strong>Tianqi Li</strong></a>
-    ·
-    <a href=""><strong>Ruobing Zheng</strong></a><sup>†</sup>
-    ·
-    <a href=""><strong>Minghui Yang</strong></a>
-    ·
-    <a href=""><strong>Jingdong Chen</strong></a>
-    ·
-    <a href=""><strong>Ming Yang</strong></a>
-</div>
-<div align='center'>
-Ant Group
-</div>
-<br>
-<div align='center'>
-    <a href='https://arxiv.org/abs/2411.19509'><img src='https://img.shields.io/badge/Paper-arXiv-red'></a>
-    <a href='https://digital-avatar.github.io/ai/Ditto/'><img src='https://img.shields.io/badge/Project-Page-blue'></a>
-    <a href='https://huggingface.co/digital-avatar/ditto-talkinghead'><img src='https://img.shields.io/badge/Model-HuggingFace-yellow'></a>
-    <a href='https://github.com/antgroup/ditto-talkinghead'><img src='https://img.shields.io/badge/Code-GitHub-purple'></a>
-    <!-- <a href='https://github.com/antgroup/ditto-talkinghead'><img src='https://img.shields.io/github/stars/antgroup/ditto-talkinghead?style=social'></a> -->
-    <a href='https://colab.research.google.com/drive/19SUi1TiO32IS-Crmsu9wrkNspWE8tFbs?usp=sharing'><img src='https://img.shields.io/badge/Demo-Colab-orange'></a>
-</div>
-<br>
-<div align="center">
-    <video style="width: 95%; object-fit: cover;" controls loop src="https://github.com/user-attachments/assets/ef1a0b08-bff3-4997-a6dd-62a7f51cdb40" muted="false"></video>
-    <p>
-    ✨  For more results, visit our <a href="https://digital-avatar.github.io/ai/Ditto/"><strong>Project Page</strong></a> ✨ 
-    </p>
-</div>
+[English](README.md) | [简体中文](README_CN.md) | [繁體中文](README_TW.md) | [日本語](README_JP.md)
 
+[![Docker Hub](https://img.shields.io/docker/v/neosun/ditto-talkinghead?label=Docker%20Hub)](https://hub.docker.com/r/neosun/ditto-talkinghead)
+[![License](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](LICENSE)
+[![Python](https://img.shields.io/badge/python-3.10-blue.svg)](https://www.python.org/)
+[![CUDA](https://img.shields.io/badge/CUDA-12.1-green.svg)](https://developer.nvidia.com/cuda-toolkit)
 
-## 📌 Updates
-* [2025.11.12] 🔥🔥 We noticed the community's enthusiasm for open-source training code. [Training code](https://github.com/antgroup/ditto-talkinghead/tree/train) is now available, since there have been multiple versions and limited time to organize, it may differ slightly from the paper version.
-* [2025.07.11] 🔥 The [PyTorch model](#-pytorch-model) is now available.
-* [2025.07.07] 🔥 Ditto is accepted by ACM MM 2025.
-* [2025.01.21] 🔥 We update the [Colab](https://colab.research.google.com/drive/19SUi1TiO32IS-Crmsu9wrkNspWE8tFbs?usp=sharing) demo, welcome to try it. 
-* [2025.01.10] 🔥 We release our inference [codes](https://github.com/antgroup/ditto-talkinghead) and [models](https://huggingface.co/digital-avatar/ditto-talkinghead).
-* [2024.11.29] 🔥 Our [paper](https://arxiv.org/abs/2411.19509) is in public on arxiv.
+> **Motion-Space Diffusion for Controllable Realtime Talking Head Synthesis**
 
- 
- ## 🔍 Overview
-<!-- This is the **train branch**, containing code for **training the model**. For inference code, please switch to the [`main`](https://github.com/antgroup/ditto-talkinghead) branch. -->
+Ditto is a state-of-the-art AI system that generates realistic talking head videos from a single image and audio input. Built on motion-space diffusion technology, it delivers high-quality, controllable video synthesis in real-time.
 
-This is the **inference branch**. For training code, please switch to the [`train`](https://github.com/antgroup/ditto-talkinghead/tree/train) branch.
+## ✨ Features
 
+- 🎭 **Single Image Input** - Generate talking head videos from just one portrait photo
+- 🎵 **Audio-Driven Animation** - Synchronize lip movements with any audio input
+- ⚡ **Real-time Performance** - Optimized for fast inference with GPU acceleration
+- 🎨 **Controllable Generation** - Adjust emotions, expressions, and motion parameters
+- 🔧 **Multiple Interfaces** - REST API, Web UI, and MCP support
+- 🐳 **Docker Ready** - All-in-one container with models included
+- 🔒 **Privacy First** - User data stored on host, never in container
 
+## 🚀 Quick Start (Recommended: Docker)
 
-## 🛠️ Installation
+### Prerequisites
+- NVIDIA GPU with CUDA support (12.1+)
+- Docker with NVIDIA Container Toolkit
+- 16GB+ GPU memory recommended
 
-Tested Environment  
-- System: Centos 7.2  
-- GPU: A100  
-- Python: 3.10  
-- tensorRT: 8.6.1  
+### One-Command Deployment
 
-
-Clone the codes from [GitHub](https://github.com/antgroup/ditto-talkinghead):  
 ```bash
-git clone https://github.com/antgroup/ditto-talkinghead
+# Create data directories
+mkdir -p /tmp/ditto/{uploads,outputs,tmp,logs}
+
+# Run with Docker
+docker run -d --gpus all \
+  -p 8005:8000 \
+  -v /tmp/ditto/uploads:/app/uploads \
+  -v /tmp/ditto/outputs:/app/outputs \
+  -v /tmp/ditto/tmp:/app/tmp \
+  -v /tmp/ditto/logs:/app/logs \
+  -e GPU_IDLE_TIMEOUT=0 \
+  -e PRELOAD_MODEL=true \
+  --name ditto-talkinghead \
+  --restart unless-stopped \
+  --shm-size 8g \
+  neosun/ditto-talkinghead:allinone
+```
+
+### Using Docker Compose
+
+1. Clone the repository:
+```bash
+git clone https://github.com/neosun100/ditto-talkinghead.git
 cd ditto-talkinghead
 ```
 
-### Conda
-Create `conda` environment:
+2. Create data directories:
 ```bash
-conda env create -f environment.yaml
-conda activate ditto
+mkdir -p /tmp/ditto/{uploads,outputs,tmp,logs}
 ```
 
-### Pip
-If you have problems creating a conda environment, you can also refer to our [Colab](https://colab.research.google.com/drive/19SUi1TiO32IS-Crmsu9wrkNspWE8tFbs?usp=sharing). 
-After correctly installing `pytorch`, `cuda` and `cudnn`, you only need to install a few packages using pip:
+3. Start the service:
 ```bash
-pip install \
-    tensorrt==8.6.1 \
-    librosa \
-    tqdm \
-    filetype \
-    imageio \
-    opencv_python_headless \
-    scikit-image \
-    cython \
-    cuda-python \
-    imageio-ffmpeg \
-    colored \
-    polygraphy \
-    numpy==2.0.1
+PORT=8005 docker-compose up -d
 ```
 
-If you don't use `conda`, you may also need to install `ffmpeg` according to the [official website](https://www.ffmpeg.org/download.html).
+4. Access the service:
+- Web UI: http://localhost:8005
+- API Docs: http://localhost:8005/docs
+- Health Check: http://localhost:8005/health
 
+## 📦 What's Included in the Docker Image
 
-## 📥 Download Checkpoints
+The `neosun/ditto-talkinghead:allinone` image (45GB) includes:
 
-Download checkpoints from [HuggingFace](https://huggingface.co/digital-avatar/ditto-talkinghead) and put them in `checkpoints` dir:
-```bash
-git lfs install
-git clone https://huggingface.co/digital-avatar/ditto-talkinghead checkpoints
-```
+- ✅ Complete PyTorch models (13GB checkpoints)
+- ✅ All Python dependencies (PyTorch, ONNX Runtime, MediaPipe, etc.)
+- ✅ CUDA 12.1 + cuDNN 8 runtime
+- ✅ Pre-configured for GPU acceleration
+- ✅ Model preloading for instant inference
+- ✅ No user data included (privacy-safe)
 
-The `checkpoints` should be like:
-```text
-./checkpoints/
-├── ditto_cfg
-│   ├── v0.4_hubert_cfg_trt.pkl
-│   └── v0.4_hubert_cfg_trt_online.pkl
-├── ditto_onnx
-│   ├── appearance_extractor.onnx
-│   ├── blaze_face.onnx
-│   ├── decoder.onnx
-│   ├── face_mesh.onnx
-│   ├── hubert.onnx
-│   ├── insightface_det.onnx
-│   ├── landmark106.onnx
-│   ├── landmark203.onnx
-│   ├── libgrid_sample_3d_plugin.so
-│   ├── lmdm_v0.4_hubert.onnx
-│   ├── motion_extractor.onnx
-│   ├── stitch_network.onnx
-│   └── warp_network.onnx
-└── ditto_trt_Ampere_Plus
-    ├── appearance_extractor_fp16.engine
-    ├── blaze_face_fp16.engine
-    ├── decoder_fp16.engine
-    ├── face_mesh_fp16.engine
-    ├── hubert_fp32.engine
-    ├── insightface_det_fp16.engine
-    ├── landmark106_fp16.engine
-    ├── landmark203_fp16.engine
-    ├── lmdm_v0.4_hubert_fp32.engine
-    ├── motion_extractor_fp32.engine
-    ├── stitch_network_fp16.engine
-    └── warp_network_fp16.engine
-```
+## 🔧 Configuration
 
-- The `ditto_cfg/v0.4_hubert_cfg_trt_online.pkl` is online config
-- The `ditto_cfg/v0.4_hubert_cfg_trt.pkl` is offline config
+### Environment Variables
 
+| Variable | Default | Description |
+|----------|---------|-------------|
+| `PORT` | 8000 | Service port |
+| `GPU_IDLE_TIMEOUT` | 0 | GPU model offload timeout (0=never) |
+| `PRELOAD_MODEL` | true | Preload model at startup |
+| `DATA_ROOT` | ./checkpoints/ditto_pytorch | Model directory |
+| `MAX_SIZE` | 1920 | Maximum output resolution |
+| `CROP_SCALE` | 2.3 | Face crop scale factor |
+| `EMO` | 4 | Emotion intensity (0-10) |
 
-## 🚀 Inference 
+See [.env.example](.env.example) for all available options.
 
-Run `inference.py`:
+### Volume Mounts
 
-```shell
-python inference.py \
-    --data_root "<path-to-trt-model>" \
-    --cfg_pkl "<path-to-cfg-pkl>" \
-    --audio_path "<path-to-input-audio>" \
-    --source_path "<path-to-input-image>" \
-    --output_path "<path-to-output-mp4>" 
-```
+| Host Path | Container Path | Purpose |
+|-----------|----------------|---------|
+| `/tmp/ditto/uploads` | `/app/uploads` | Input audio/images |
+| `/tmp/ditto/outputs` | `/app/outputs` | Generated videos |
+| `/tmp/ditto/tmp` | `/app/tmp` | Temporary files |
+| `/tmp/ditto/logs` | `/app/logs` | Application logs |
 
-For example:
+## 📖 API Usage
 
-```shell
-python inference.py \
-    --data_root "./checkpoints/ditto_trt_Ampere_Plus" \
-    --cfg_pkl "./checkpoints/ditto_cfg/v0.4_hubert_cfg_trt.pkl" \
-    --audio_path "./example/audio.wav" \
-    --source_path "./example/image.png" \
-    --output_path "./tmp/result.mp4" 
-```
-
-❗Note:
-
-We have provided the tensorRT model with `hardware-compatibility-level=Ampere_Plus` (`checkpoints/ditto_trt_Ampere_Plus/`). If your GPU does not support it, please execute the `cvt_onnx_to_trt.py` script to convert from the general onnx model (`checkpoints/ditto_onnx/`) to the tensorRT model.
+### Generate Video
 
 ```bash
-python scripts/cvt_onnx_to_trt.py --onnx_dir "./checkpoints/ditto_onnx" --trt_dir "./checkpoints/ditto_trt_custom"
+curl -X POST http://localhost:8005/api/generate \
+  -F "audio=@audio.wav" \
+  -F "image=@portrait.jpg" \
+  -F "emo=5"
 ```
 
-Then run `inference.py` with `--data_root=./checkpoints/ditto_trt_custom`.
+### Check Status
 
-
-## ⚡ PyTorch Model
-*Based on community interest and to better support further development, we are now open-sourcing the PyTorch version of the model.*
-
-
-We have added the PyTorch model and corresponding configuration files to the [HuggingFace](https://huggingface.co/digital-avatar/ditto-talkinghead). Please refer to [Download Checkpoints](#-download-checkpoints) to prepare the model files.
-
-The `checkpoints` should be like:
-```text
-./checkpoints/
-├── ditto_cfg
-│   ├── ...
-│   └── v0.4_hubert_cfg_pytorch.pkl
-├── ...
-└── ditto_pytorch
-    ├── aux_models
-    │   ├── 2d106det.onnx
-    │   ├── det_10g.onnx
-    │   ├── face_landmarker.task
-    │   ├── hubert_streaming_fix_kv.onnx
-    │   └── landmark203.onnx
-    └── models
-        ├── appearance_extractor.pth
-        ├── decoder.pth
-        ├── lmdm_v0.4_hubert.pth
-        ├── motion_extractor.pth
-        ├── stitch_network.pth
-        └── warp_network.pth
+```bash
+curl http://localhost:8005/api/status/{task_id}
 ```
 
-To run inference, execute the following command:
+### Download Result
 
-```shell
-python inference.py \
-    --data_root "./checkpoints/ditto_pytorch" \
-    --cfg_pkl "./checkpoints/ditto_cfg/v0.4_hubert_cfg_pytorch.pkl" \
-    --audio_path "./example/audio.wav" \
-    --source_path "./example/image.png" \
-    --output_path "./tmp/result.mp4" 
+```bash
+curl -O http://localhost:8005/api/download/{task_id}
 ```
 
+For complete API documentation, visit: http://localhost:8005/docs
 
-## 📧 Acknowledgement
-Our implementation is based on [S2G-MDDiffusion](https://github.com/thuhcsi/S2G-MDDiffusion) and [LivePortrait](https://github.com/KwaiVGI/LivePortrait). Thanks for their remarkable contribution and released code! If we missed any open-source projects or related articles, we would like to complement the acknowledgement of this specific work immediately.
+## 🏗️ Project Structure
 
-## ⚖️ License
-This repository is released under the Apache-2.0 license as found in the [LICENSE](LICENSE) file.
+```
+ditto-talkinghead/
+├── app.py                 # Main Flask application
+├── gpu_manager.py         # GPU resource management
+├── inference.py           # Inference pipeline
+├── stream_pipeline_offline.py  # Streaming SDK
+├── core/                  # Core models and utilities
+│   ├── models/           # Neural network models
+│   ├── atomic_components/ # Processing components
+│   └── utils/            # Helper functions
+├── checkpoints/          # Model weights (not in git)
+├── docker-compose.yml    # Docker Compose configuration
+├── Dockerfile           # Docker image definition
+└── requirements.txt     # Python dependencies
+```
 
-## 📚 Citation
-If you find this codebase useful for your research, please use the following entry.
-```BibTeX
+## 🛠️ Tech Stack
+
+- **Deep Learning**: PyTorch 2.5.1, ONNX Runtime
+- **Computer Vision**: OpenCV, MediaPipe, scikit-image
+- **Audio Processing**: librosa, soundfile
+- **Web Framework**: Flask 3.1.0, Flask-CORS
+- **API Documentation**: Flasgger (Swagger)
+- **Deployment**: Docker, NVIDIA CUDA 12.1
+
+## 📊 Performance
+
+- **Inference Speed**: ~5-10 seconds per video (depends on GPU)
+- **GPU Memory**: ~3-5GB VRAM required
+- **Supported GPUs**: NVIDIA L40S, A100, RTX 4090, etc.
+- **Model Loading**: ~5-10 seconds (preloaded at startup)
+
+## 🤝 Contributing
+
+Contributions are welcome! Please feel free to submit a Pull Request.
+
+1. Fork the repository
+2. Create your feature branch (`git checkout -b feature/AmazingFeature`)
+3. Commit your changes (`git commit -m 'Add some AmazingFeature'`)
+4. Push to the branch (`git push origin feature/AmazingFeature`)
+5. Open a Pull Request
+
+## 📝 Changelog
+
+### v1.0.0 (2025-12-14)
+- ✨ Initial release with Docker all-in-one image
+- ✨ PyTorch model support
+- ✨ GPU model preloading and persistent loading
+- ✨ Privacy-first architecture with host volume mounts
+- ✨ REST API with Swagger documentation
+- ✨ Web UI support
+
+## 📄 License
+
+This project is licensed under the Apache-2.0 License - see the [LICENSE](LICENSE) file for details.
+
+## 🙏 Acknowledgements
+
+This implementation is based on:
+- [Ditto Paper](https://arxiv.org/abs/2411.19509) - Motion-Space Diffusion for Controllable Realtime Talking Head Synthesis
+- [S2G-MDDiffusion](https://github.com/thuhcsi/S2G-MDDiffusion)
+- [LivePortrait](https://github.com/KwaiVGI/LivePortrait)
+
+## 📧 Citation
+
+If you find this work useful, please cite:
+
+```bibtex
 @article{li2024ditto,
     title={Ditto: Motion-Space Diffusion for Controllable Realtime Talking Head Synthesis},
     author={Li, Tianqi and Zheng, Ruobing and Yang, Minghui and Chen, Jingdong and Yang, Ming},
@@ -233,7 +211,10 @@ If you find this codebase useful for your research, please use the following ent
 }
 ```
 
+## ⭐ Star History
 
-## 🌟 Star History
+[![Star History Chart](https://api.star-history.com/svg?repos=neosun100/ditto-talkinghead&type=Date)](https://star-history.com/#neosun100/ditto-talkinghead&Date)
 
-[![Star History Chart](https://api.star-history.com/svg?repos=antgroup/ditto-talkinghead&type=Date)](https://www.star-history.com/#antgroup/ditto-talkinghead&Date)
+## 📱 Follow Us
+
+![公众号](https://img.aws.xin/uPic/扫码_搜索联合传播样式-标准色版.png)

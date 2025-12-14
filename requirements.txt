@@ -1,0 +1,47 @@
+# Core dependencies
+torch==2.5.1
+torchvision==0.20.1
+torchaudio==2.5.1
+numpy==2.0.1
+
+# ONNX Runtime
+onnxruntime-gpu==1.20.1
+
+# Deep learning utilities
+einops==0.8.0
+
+# Audio processing
+librosa==0.10.2.post1
+soundfile==0.13.0
+audioread==3.0.1
+
+# Image and video processing
+opencv-python-headless==4.10.0.84
+imageio==2.36.1
+imageio-ffmpeg==0.5.1
+scikit-image==0.25.0
+Pillow==11.0.0
+
+# Scientific computing
+scipy==1.15.0
+scikit-learn==1.6.0
+
+# Web framework and API
+flask==3.1.0
+flask-cors==5.0.0
+flasgger==0.9.7.1
+werkzeug==3.1.3
+
+# MCP support (optional - removed for compatibility)
+# fastmcp
+# mcp
+
+# Utilities
+tqdm==4.67.1
+filetype==1.2.0
+pyyaml==6.0.2
+requests==2.32.3
+
+# Other dependencies
+cython==3.0.11
+joblib==1.4.2
